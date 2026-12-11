@@ -10,5 +10,12 @@ namespace ZombieParty.Services
             : base(dbContext)
         {
         }
+
+        public bool HasAssociatedZombies(int id)
+        {
+            return _dbContext.Zombies
+                .Where(x => x.ZombieTypeId == id)
+                .Any();
+        }
     }
 }
