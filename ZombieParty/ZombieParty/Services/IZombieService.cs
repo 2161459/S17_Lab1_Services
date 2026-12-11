@@ -7,5 +7,7 @@ namespace ZombieParty.Services
     {
         Task<IReadOnlyList<Zombie>> GetAllByZombieTypeAsync(
             int zombieTypeId);
+
+        Task<IReadOnlyList<Zombie>> GetAllIndexAsync();
     }
 }
