@@ -18,11 +18,19 @@ namespace ZombieParty.Controllers
         //    _baseDonnees = baseDonnees;
         //}
         private IZombieTypeService _serviceZT { get; set; }
+        private IZombieService _serviceZ { get; set; }
 
-        public ZombieTypeController(IZombieTypeService serviceZT)
+
+        //public ZombieTypeController(IZombieTypeService serviceZT)
+        //{
+        //    _serviceZT = serviceZT;
+        //}
+        public ZombieTypeController(IZombieTypeService serviceZT,IZombieService serviceZ)
         {
             _serviceZT = serviceZT;
+            _serviceZ = serviceZ;
         }
+
 
         public async Task<IActionResult> Index()
         {
