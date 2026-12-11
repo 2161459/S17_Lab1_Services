@@ -13,7 +13,7 @@ namespace ZombieParty.Services
         }
 
         public async Task<IReadOnlyList<Zombie>>
-            GetAllByZombieTypeAsync(int zombieTypeId)
+            GetAllByZombieTypeAsync(int zombieTypeId) //GetAllByZombieTypeAsync Parce que cette méthode est spécifique aux Zombies. Elle retourne tous les Zombies associés à un type précis.
         {
             return await _dbContext.Set<Zombie>()
                 .Where(z => z.ZombieTypeId == zombieTypeId)
