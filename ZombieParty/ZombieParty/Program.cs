@@ -47,6 +47,7 @@ builder.Services.AddScoped(typeof(IServiceBaseAsync<>),typeof(ServiceBaseAsync<>
 
 //Pour avoir une instance du service par requête HTTP, comme le DbContext.
 
+builder.Services.AddScoped<IZombieTypeService, ZombieTypeService>();
 var app = builder.Build();
 
 var locOptions = app.Services.GetService<IOptions<RequestLocalizationOptions>>();
