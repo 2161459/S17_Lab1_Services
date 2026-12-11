@@ -13,13 +13,15 @@ namespace ZombieParty.Services
 
         public bool HasAssociatedZombies(int id)
         {
-            return _dbContext.Zombies
+            var associatedZombies = _dbContext.Zombies
                 .Where(x => x.ZombieTypeId == id) //filtre les Zombies qui possèdent le ZombieTypeId recherché.
                 .Any(); //retourne true s'il existe au moins un résultat.
+            return associatedZombies;
+
         }
 
 
-        
+
         public override async Task DeleteAsync(int id) //Override pour remplacer le comportement original de DeleteAsync uniquement pour ZombieType.
         {
             var zombieType = await GetByIdAsync(id);
