@@ -33,6 +33,7 @@ namespace ZombieParty.Services
             {
                 _dbContext.Set<T>().Remove(entity);
                 await _dbContext.SaveChangesAsync();
+
             }
 
         }
