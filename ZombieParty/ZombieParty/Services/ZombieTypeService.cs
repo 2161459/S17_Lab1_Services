@@ -1,5 +1,6 @@
 ﻿using ZombieParty.Models;
 using ZombieParty.Models.Data;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace ZombieParty.Services
 {
@@ -42,5 +43,19 @@ namespace ZombieParty.Services
                 await base.DeleteAsync(id); //Pour appeler la méthode originale dans la classe parente sans réécrire le code de suppression.
             }
         }
+        public IEnumerable<SelectListItem> ListZombieTypeDisponible()
+        {
+            var zombieTypeDisponibleList = _dbContext.ZombieTypes
+                .Where(zt => zt.IsDisponible == true)
+                .Select(t => new SelectListItem
+                {
+                    Text = t.TypeName,
+                    Value = t.Id.ToString()
+                })
+                .OrderBy(t => t.Text);
+
+            return zombieTypeDisponibleList;
+        }
     }
-}
+  }
+

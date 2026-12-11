@@ -1,10 +1,13 @@
 ﻿using ZombieParty.Models;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace ZombieParty.Services
 {
     public interface IZombieTypeService : IServiceBaseAsync<ZombieType>
     {
-        bool HasAssociatedZombies(int id); 
+        bool HasAssociatedZombies(int id);
+
+        public IEnumerable<SelectListItem> ListZombieTypeDisponible();
     }
 
 }

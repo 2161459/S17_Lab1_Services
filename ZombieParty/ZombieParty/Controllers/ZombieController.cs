@@ -135,11 +135,12 @@ namespace ZombieParty.Controllers
         public IActionResult Create()
         {
             ZombieVM zombieVM = new ZombieVM();
-            zombieVM.ZombieTypeSelectList = _baseDonnees.ZombieTypes.Select(t => new SelectListItem
-            {
-                Text = t.TypeName,
-                Value = t.Id.ToString()
-            }).OrderBy(t => t.Text);
+            //zombieVM.ZombieTypeSelectList = _baseDonnees.ZombieTypes.Select(t => new SelectListItem
+            //{
+            //    Text = t.TypeName,
+            //    Value = t.Id.ToString()
+            //}).OrderBy(t => t.Text);
+            zombieVM.ZombieTypeSelectList = _serviceZT.ListZombieTypeDisponible(); //Liste des types de zombies disponibles pour la création d'un zombie.
 
             return View(zombieVM);
         }
