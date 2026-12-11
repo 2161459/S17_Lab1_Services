@@ -1,3 +1,4 @@
+using Humanizer;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
@@ -20,5 +21,9 @@ namespace ZombieParty.Models
         [DisplayName("Zombies")]
         [ValidateNever]
         public virtual List<Zombie>? Zombies { get; set; }
+
+        public bool IsDisponible { get; set; } = true;
+        //Pourquoi = true ?
+        //Parce que par défaut, un bool vaut false. On veut qu'un nouveau ZombieType soit disponible dès sa création.
     }
 }

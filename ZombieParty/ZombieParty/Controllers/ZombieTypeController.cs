@@ -84,20 +84,20 @@ namespace ZombieParty.Controllers
             return View(zombieType);
         }
 
-        //    [HttpPost]
-        //    [ValidateAntiForgeryToken]
-        //    public async Task<IActionResult> Edit(ZombieType zombieType)
-        //    {
-        //        if (ModelState.IsValid)
-        //        {
-        //            _baseDonnees.ZombieTypes.Update(zombieType);
-        //           await _baseDonnees.SaveChangesAsync();
-        //            TempData[AppConstants.Success] = $"ZombieType {zombieType.TypeName} has been modified";
-        //            return this.RedirectToAction("Index");
-        //        }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(ZombieType zombieType)
+        {
+            if (ModelState.IsValid)
+            {
+                
+                await _serviceZT.EditAsync(zombieType);
+                TempData[AppConstants.Success] = $"ZombieType {zombieType.TypeName} has been modified";
+                return RedirectToAction(nameof(Index));
+            }
 
-        //        return View(zombieType);
-        //    }
+            return View(zombieType);
+        }
 
         //    public async Task<IActionResult> Delete(int id)
         //    {
