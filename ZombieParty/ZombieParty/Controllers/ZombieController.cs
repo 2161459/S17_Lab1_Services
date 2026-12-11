@@ -28,7 +28,10 @@ namespace ZombieParty.Controllers
 
         public async Task<IActionResult> Index()
         {
-            List<Zombie> zombiesList = await _baseDonnees.Zombies.OrderBy(z => z.Name).Include(z => z.ZombieType).ToListAsync();
+            //List<Zombie> zombiesList = await _baseDonnees.Zombies.OrderBy(z => z.Name).Include(z => z.ZombieType).ToListAsync();
+
+            //return View(zombiesList);
+            IReadOnlyList<Zombie> zombiesList = await _serviceZ.GetAllIndexAsync();
 
             return View(zombiesList);
         }

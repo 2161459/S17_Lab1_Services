@@ -19,5 +19,13 @@ namespace ZombieParty.Services
                 .Where(z => z.ZombieTypeId == zombieTypeId)
                 .ToListAsync();
         }
+
+        public async Task<IReadOnlyList<Zombie>> GetAllIndexAsync()
+        {
+            return await _dbContext.Set<Zombie>()
+                .OrderBy(z => z.Name)
+                .Include(z => z.ZombieType)
+                .ToListAsync();
+        }
     }
 }
