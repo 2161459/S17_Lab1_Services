@@ -149,6 +149,18 @@ namespace ZombieParty.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(ZombieVM zombieVM)
         {
+            //Empêcher la création de Zombies avec le même nom
+            if (_serviceZ.ZombieNameExist(zombieVM.Zombie.Name))
+            {
+                TempData[AppConstants.Error] =
+                    $"Zombie {zombieVM.Zombie.Name} already exists.";
+
+                zombieVM.ZombieTypeSelectList =
+                    _serviceZT.ListZombieTypeDisponible();
+
+                return View(zombieVM);
+            }
+
             //Si le modèle est valide le zombie est ajouté et nous sommes redirigé vers index.
             if (ModelState.IsValid)
             {

@@ -27,5 +27,10 @@ namespace ZombieParty.Services
                 .Include(z => z.ZombieType)
                 .ToListAsync();
         }
+        public bool ZombieNameExist(string name)
+        {
+            return _dbContext.Zombies
+                .Any(x => x.Name == name);
+        }
     }
 }

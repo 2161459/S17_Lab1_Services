@@ -9,5 +9,7 @@ namespace ZombieParty.Services
             int zombieTypeId);
 
         Task<IReadOnlyList<Zombie>> GetAllIndexAsync();
+
+        bool ZombieNameExist(string name);
     }
 }
