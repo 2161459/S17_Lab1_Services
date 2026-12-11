@@ -41,21 +41,21 @@ namespace ZombieParty.Controllers
             return View(await _serviceZT.GetAllAsync());
         }
 
-        //    public async Task<IActionResult> Details(int id)
-        //    {
-        //        var zombies = await _baseDonnees.Zombies.Where(z => z.ZombieTypeId == id).ToListAsync();
+        public async Task<IActionResult> Details(int id)
+        {
+            var zombies = await _serviceZ.GetAllByZombieTypeAsync(id);
 
-        //        ZombieTypeVM zombieTypeVM = new()
-        //        {
-        //            ZombieType = new(),
-        //            ZombiesList = zombies,
-        //            ZombiesCount = zombies.Count(),
-        //            PointsAverage = zombies.Average(p => p.Point)
-        //        };
+            ZombieTypeVM zombieTypeVM = new()
+            {
+                ZombieType = new(),
+                ZombiesList = zombies,
+                ZombiesCount = zombies.Count(),
+                PointsAverage = zombies.Average(p => p.Point)
+            };
 
-        //        zombieTypeVM.ZombieType = await _baseDonnees.ZombieTypes.FirstOrDefaultAsync(zt => zt.Id == id);
-        //        return View(zombieTypeVM);
-        //    }
+            zombieTypeVM.ZombieType = await _serviceZT.GetByIdAsync(id);
+            return View(zombieTypeVM);
+        }
 
 
         //GET CREATE
