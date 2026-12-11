@@ -5,6 +5,7 @@ using ZombieParty.Models;
 using ZombieParty.Models.Data;
 using ZombieParty.Utility;
 using ZombieParty.ViewModels;
+using ZombieParty.Services;
 
 namespace ZombieParty.Controllers
 {
@@ -13,10 +14,16 @@ namespace ZombieParty.Controllers
         private ZombiePartyDbContext _baseDonnees { get; set; }
         private readonly IWebHostEnvironment _webHostEnvironment;
 
-        public ZombieController(ZombiePartyDbContext baseDonnees, IWebHostEnvironment webHostEnvironment)
+        private IZombieService _serviceZ { get; set; }
+        private IZombieTypeService _serviceZT { get; set; }
+
+
+        public ZombieController(ZombiePartyDbContext baseDonnees, IWebHostEnvironment webHostEnvironment, IZombieService serviceZ, IZombieTypeService serviceZT)
         {
             _baseDonnees = baseDonnees;
             _webHostEnvironment = webHostEnvironment;
+            _serviceZ = serviceZ;
+            _serviceZT = serviceZT;
         }
 
         public async Task<IActionResult> Index()
