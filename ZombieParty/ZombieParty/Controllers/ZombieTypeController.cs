@@ -73,12 +73,16 @@ namespace ZombieParty.Controllers
             return View(zombieType);
         }
 
-        //    public async Task<IActionResult> Edit(int id)
-        //    {
-        //        ZombieType? zombieType = await _baseDonnees.ZombieTypes.FindAsync(id);
+        public async Task<IActionResult> Edit(int id)
+        {
+            ZombieType? zombieType = await _serviceZT.GetByIdAsync(id);
+            if (zombieType == null)
+            {
+                return NotFound();
+            }
 
-        //        return View(zombieType);
-        //    }
+            return View(zombieType);
+        }
 
         //    [HttpPost]
         //    [ValidateAntiForgeryToken]
