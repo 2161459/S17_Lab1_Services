@@ -99,31 +99,31 @@ namespace ZombieParty.Controllers
             return View(zombieType);
         }
 
-        //    public async Task<IActionResult> Delete(int id)
-        //    {
-        //        ZombieType? zombieType = await _baseDonnees.ZombieTypes.FindAsync(id);
-        //        if (zombieType == null)
-        //        {
-        //            return NotFound();
-        //        }
+        public async Task<IActionResult> Delete(int id)
+        {
+            ZombieType? zombieType = await _serviceZT.GetByIdAsync(id);
+            if (zombieType == null)
+            {
+                return NotFound();
+            }
 
-        //        return View(zombieType);
-        //    }
+            return View(zombieType);
+        }
 
-        //    [HttpPost]
-        //    [ValidateAntiForgeryToken]
-        //    public async Task<IActionResult> DeletePost(int id)
-        //    {
-        //        ZombieType? zombieType = await _baseDonnees.ZombieTypes.FindAsync(id);
-        //        if (zombieType == null)
-        //        {
-        //            return NotFound();
-        //        }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeletePost(int id)
+        {
+            ZombieType? zombieType = await _serviceZT.GetByIdAsync(id);
+            if (zombieType == null)
+            {
+                return NotFound();
+            }
 
-        //        _baseDonnees.ZombieTypes.Remove(zombieType);
-        //         await _baseDonnees.SaveChangesAsync();
-        //        TempData[AppConstants.Success] = $"ZombieType {zombieType.TypeName} has been removed";
-        //        return RedirectToAction("Index");
-        //    }
+          
+            await _serviceZT.DeleteAsync(id);
+            TempData[AppConstants.Success] = $"ZombieType {zombieType.TypeName} has been removed";
+            return RedirectToAction(nameof(Index));
+        }
     }
 }
